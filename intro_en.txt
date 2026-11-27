@@ -1,0 +1,19 @@
+Fruit Slasher (水果馅饼) — Game Fact Sheet (English)
+=====================================================
+
+[About the Game]
+Fruit Slasher is a juicy arcade fruit-slicing game in a cute western cartoon style. Satisfying swipe-to-slash mechanics, splashing juice, rhythmic fruit waves and a bright macaron-color palette set on a lively orchard backdrop (drifting clouds, fluttering butterflies, swaying grass and falling leaves) make it the perfect quick-play treat. Fully original art & audio, playable on desktop (mouse swipes) and mobile (touch swipes), instantly in the browser — no install needed.
+
+[How to Play]
+- You start with a 30-second timer: every fruit you slice grants +1 second (capped) — the faster you slash, the longer you survive.
+- 9 fruits fly on physics arcs: apple, green apple, orange, lemon, pear, plum, cherry, strawberry, banana; fruits bounce off the side walls.
+- Hold and swipe through a fruit to slice it in two with a splash of juice; each slice scores +1 and +1 second.
+- COMBO: slice 3+ fruits within 0.25s to trigger a COMBO xN popup and earn N×10 bonus points.
+- You have 3 lives (hearts): dropping a fruit costs one heart; slicing a bomb detonates it and ends the round instantly.
+- Difficulty ramps up over time: faster spawns, more bombs, multi-tosses and wider spreads — chase that high score!
+
+[SEO Keywords]
+fruit slasher, fruit slicing game, slice fruit game, fruit ninja style game, 切水果, 水果馅饼, free web game, online arcade game, casual arcade, browser game, H5 game, mobile slicing game, juicy fruit game, swipe game, fruit cutter, arcade reflex game, hyper casual game, pipygames
+
+[Category]
+Arcade / Casual; Action & Reflex; Family Friendly

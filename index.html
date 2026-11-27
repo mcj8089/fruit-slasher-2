@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Fruit Slasher — Juicy Arcade Slicing Game | pipygames.com</title>
+
+<!-- Open Graph / Twitter Card (rich previews on social platforms) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pipygames.com">
+<meta property="og:title" content="Fruit Slasher — Juicy Arcade Slicing Game">
+<meta property="og:description" content="Swipe to slice flying fruits, chain big combos, dodge the bombs! 30 juicy seconds — how many can you slash?">
+<meta property="og:url" content="https://pipygames.com/">
+<meta property="og:image" content="https://pipygames.com/games/fruit-slasher/assets/images/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fruit Slasher — Juicy Arcade Slicing Game">
+<meta name="twitter:description" content="Swipe to slice flying fruits, chain big combos, dodge the bombs!">
+<meta name="twitter:image" content="https://pipygames.com/games/fruit-slasher/assets/images/cover.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='24' fill='%23e3352b'/%3E%3Ccircle cx='24' cy='26' r='7' fill='%23ff8d80'/%3E%3Crect x='30' y='4' width='5' height='12' rx='2' fill='%237a4a21'/%3E%3Cpath d='M35 10 Q48 2 52 12 Q42 18 35 14Z' fill='%235cb831'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{
+  "imports": {
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1920" height="1080"></canvas>
+
+  <!-- ============ BOOT / LOADING ============ -->
+  <div id="boot" class="screen visible">
+    <div class="boot-card">
+      <div class="boot-site" id="boot-site">pipygames.com</div>
+      <div class="boot-fruit-loader">
+        <div class="bfl-apple"></div>
+        <div class="bfl-track"><div class="bfl-fill" id="boot-bar-fill"></div></div>
+        <div class="bfl-pct" id="boot-pct">0%</div>
+      </div>
+      <div class="boot-loading" id="boot-loading">Loading</div>
+      <div class="boot-notice" id="boot-notice"></div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <div id="menu" class="screen">
+    <div class="menu-bottom">
+      <button id="btn-play" class="ui-btn big primary" data-i18n="play">PLAY</button>
+      <div class="menu-row">
+        <button id="btn-howto" class="ui-btn" data-i18n="how_to_play">HOW TO PLAY</button>
+        <button id="btn-more" class="ui-btn" data-i18n="more_games">MORE GAMES</button>
+      </div>
+      <div class="menu-toggles">
+        <button id="btn-music-menu" class="ui-toggle" title="Music">&#9835;<span data-i18n="menu_music">Music</span></button>
+        <button id="btn-sfx-menu" class="ui-toggle" title="Sound">&#9834;<span data-i18n="menu_sound">Sound</span></button>
+        <button id="btn-fullscreen-menu" class="ui-toggle" title="Fullscreen">&#x26F6;<span data-i18n="menu_fullscreen">Fullscreen</span></button>
+      </div>
+      <div id="best-chip" class="best-chip"></div>
+    </div>
+  </div>
+
+  <!-- ============ TUTORIAL UI ============ -->
+  <div id="tutorial-ui" class="screen">
+    <button id="btn-tut-skip" class="ui-btn small danger" data-i18n="tut_skip">SKIP</button>
+  </div>
+
+  <!-- ============ PAUSE PANEL ============ -->
+  <div id="pause-panel" class="screen panel-screen">
+    <div class="panel">
+      <h2 class="panel-title" data-i18n="paused">PAUSED</h2>
+      <div class="panel-grid">
+        <button id="btn-pause-resume" class="ui-btn primary" data-i18n="resume">RESUME</button>
+        <button id="btn-pause-restart" class="ui-btn" data-i18n="restart">RESTART</button>
+        <button id="btn-pause-tutorial" class="ui-btn" data-i18n="watch_tutorial">REPLAY TUTORIAL</button>
+        <button id="btn-pause-menu" class="ui-btn" data-i18n="main_menu">MENU</button>
+      </div>
+      <div class="menu-toggles">
+        <button id="btn-music-pause" class="ui-toggle">&#9835;<span data-i18n="menu_music">Music</span></button>
+        <button id="btn-sfx-pause" class="ui-toggle">&#9834;<span data-i18n="menu_sound">Sound</span></button>
+        <button id="btn-fullscreen-pause" class="ui-toggle">&#x26F6;<span data-i18n="menu_fullscreen">Fullscreen</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER PANEL ============ -->
+  <div id="gameover-panel" class="screen panel-screen">
+    <div class="panel">
+      <h2 class="panel-title" data-i18n="results">GAME RESULTS</h2>
+      <div id="go-newrecord" class="new-record" data-i18n="new_record">NEW RECORD!</div>
+      <div id="go-reason" class="go-reason"></div>
+      <div class="results-row">
+        <div class="result-box">
+          <div class="result-label" data-i18n="score">SCORE</div>
+          <div class="result-value" id="go-score">0</div>
+        </div>
+        <div class="result-box best">
+          <div class="result-label" data-i18n="best_score">BEST</div>
+          <div class="result-value" id="go-best">0</div>
+        </div>
+      </div>
+      <div class="panel-grid grid-1">
+        <button id="btn-go-restart" class="ui-btn primary" data-i18n="restart">RESTART</button>
+        <button id="btn-go-share" class="ui-btn share" data-i18n="share">SHARE</button>
+        <button id="btn-go-menu" class="ui-btn" data-i18n="main_menu">MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SHARE PANEL ============ -->
+  <div id="share-panel" class="screen panel-screen">
+    <div class="panel">
+      <h2 class="panel-title" data-i18n="share_title">Share your score</h2>
+      <div id="share-score" class="share-score">0 PTS</div>
+      <input id="share-nick" class="nick-input" data-i18n-ph="share_nickname_ph" placeholder="Your nickname (optional)" maxlength="24" autocomplete="off">
+      <div id="share-grid" class="share-grid"></div>
+      <div class="panel-grid">
+        <button id="btn-copy-link" class="ui-btn" data-i18n="share_copy_link">Copy link</button>
+        <button id="btn-share-close" class="ui-btn" data-i18n="share_close">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- big center banner (TIME OVER / GAME OVER / hints) -->
+  <div id="banner-text" class="banner-text"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
